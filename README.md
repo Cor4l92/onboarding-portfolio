@@ -136,3 +136,9 @@ uma identidade neutra ("ERP Exemplo"). Dados, nomes e valores nos prints e no se
 ## Autor
 
 Desenvolvido por Sandro Luis (assinatura "develop by" mantida nos PDFs exportados).
+
+## Licença / License
+
+Código distribuído sob a licença [MIT](LICENSE). Copyright (c) 2026 Sandro Luis.
+
+Released under the [MIT License](LICENSE).

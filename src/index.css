@@ -1,0 +1,550 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Identidade clara (branco + pontos azul-metalico): valores do tema claro. */
+  --brand-primary: #1e3a5f;
+  --brand-secondary: #2d7dd2;
+  --brand-bg: #f5f7fa;
+  --brand-border: rgba(15, 23, 42, 0.12);
+  --brand-text: #1a1a1a;
+  --brand-muted: #5f6b7a;
+  --brand-muted-gray: #cbd5e1;
+  --brand-card: #ffffff;
+}
+
+html.dark {
+  --brand-primary: #818cf8; /* indigo-400 */
+  --brand-secondary: #6366f1; /* indigo-500 */
+  --brand-bg: #0a0a0a; /* card da identidade nova (era slate-900 azulado) */
+  --brand-border: rgba(238, 238, 238, 0.14); /* borda sutil do site */
+  --brand-text: #f8fafc; /* slate-50 */
+  --brand-muted: #94a3b8; /* slate-400 */
+  --brand-muted-gray: #475569; /* slate-600 */
+  --brand-card: #0a0a0a; /* card da identidade nova (era slate-800 azulado) */
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--brand-bg);
+  color: var(--brand-text);
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Global Dark Theme Overrides for standard Tailwind classes */
+html.dark .bg-white {
+  background-color: var(--brand-card) !important;
+}
+
+html.dark .bg-brand-bg {
+  background-color: var(--brand-bg) !important;
+}
+
+html.dark .text-gray-900, 
+html.dark .text-slate-900, 
+html.dark .text-slate-800 {
+  color: var(--brand-text) !important;
+}
+
+html.dark .text-gray-500, 
+html.dark .text-slate-500 {
+  color: var(--brand-muted) !important;
+}
+
+html.dark .border-gray-200,
+html.dark .border-slate-200 {
+  border-color: var(--brand-border) !important;
+}
+
+/* Backgrounds cinza/claros usados no Histórico (kanban/lista) */
+html.dark .bg-gray-50,
+html.dark .bg-gray-100,
+html.dark .bg-slate-50,
+html.dark .bg-white\/60,
+html.dark .bg-white\/80 {
+  background-color: var(--brand-card) !important;
+}
+html.dark .hover\:bg-gray-50\/50:hover,
+html.dark .hover\:bg-slate-200:hover {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Identidade nova (site 2026): superficies que eram azuladas (slate) ou
+   translucidas viram o MESMO card da tela inicial (#0a0a0a solido, borda
+   sutil), em todas as telas. O hover continua com um leve clareado. */
+html.dark [class*="dark:bg-slate-8"],
+html.dark [class*="dark:bg-slate-9"],
+html.dark [class*="dark:bg-white/"] {
+  background-color: var(--brand-card) !important;
+}
+html.dark [class*="dark:hover:bg-slate-8"]:hover,
+html.dark [class*="dark:hover:bg-slate-7"]:hover,
+html.dark [class*="dark:hover:bg-white/"]:hover {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+html.dark .text-gray-400 {
+  color: var(--brand-muted) !important;
+}
+html.dark .text-slate-600 {
+  color: var(--brand-text) !important;
+}
+html.dark .border-gray-100,
+html.dark .border-gray-200\/80,
+html.dark .border-gray-200\/40,
+html.dark .border-slate-200 {
+  border-color: var(--brand-border) !important;
+}
+
+/* Form inputs dark mode */
+html.dark input, 
+html.dark select, 
+html.dark textarea {
+  background-color: var(--brand-card) !important;
+  color: #f8fafc !important;
+  border-color: var(--brand-border) !important;
+}
+
+html.dark input:focus, 
+html.dark select:focus, 
+html.dark textarea:focus {
+  border-color: var(--brand-primary) !important;
+}
+
+html.dark select option {
+  background-color: var(--brand-card) !important;
+  color: var(--brand-text) !important;
+}
+
+h1, h2, h3 {
+  font-family: "Sora", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* ============ Landing / Página inicial ============ */
+.landing-bg {
+  position: relative;
+  overflow: hidden;
+}
+/* Identidade nova: fundo transparente para a onda global (canvas) aparecer
+   por tras de todas as telas; o #020202 (escuro) e o #ffffff (claro) vem da
+   camada de fundo do App. No claro fica so uma lavagem azulada bem leve. */
+html:not(.dark) .landing-bg {
+  background:
+    radial-gradient(1100px 700px at 12% -10%, rgba(63,111,181,0.07), transparent 60%),
+    radial-gradient(900px 600px at 100% 0%, rgba(84,157,195,0.06), transparent 55%);
+}
+
+/* Orbs flutuantes desfocados */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.orb-1 { width: 360px; height: 360px; top: -80px; left: -60px;
+  background: radial-gradient(circle, #2d7dd2, transparent 70%); animation: floatA 14s ease-in-out infinite; }
+.orb-2 { width: 300px; height: 300px; top: 20%; right: -70px;
+  background: radial-gradient(circle, #36c5d0, transparent 70%); animation: floatB 18s ease-in-out infinite; }
+.orb-3 { width: 280px; height: 280px; bottom: -90px; left: 35%;
+  background: radial-gradient(circle, #6366f1, transparent 70%); animation: floatA 20s ease-in-out infinite reverse; }
+
+/* Textura de grão sutil */
+.grain::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Cartões 3D de vidro */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(.2,.7,.2,1), box-shadow 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+.tilt-card:hover {
+  box-shadow: 0 30px 60px -20px rgba(30,58,95,0.45), 0 0 0 1px rgba(45,125,210,0.25) inset;
+}
+html.dark .tilt-card:hover {
+  box-shadow: 0 30px 70px -20px rgba(0,0,0,0.7), 0 0 0 1px rgba(99,102,241,0.4) inset;
+}
+.tilt-inner { transform: translateZ(40px); }
+
+@keyframes floatA {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(28px,-32px) scale(1.07); }
+}
+@keyframes floatB {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(-34px,26px) scale(1.1); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; animation: fadeUp 0.7s cubic-bezier(.2,.7,.2,1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .reveal, .tilt-card { animation: none !important; }
+  .reveal { opacity: 1; }
+}
+
+/* ============ Sala de espera (pré-kickoff) ============ */
+.espera-scene {
+  perspective: 1100px;
+}
+.espera-cubo {
+  width: 150px;
+  height: 150px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: girarCubo 16s linear infinite, flutuar 6s ease-in-out infinite;
+}
+.espera-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  border: 1px solid rgba(45,125,210,0.4);
+  background: linear-gradient(135deg, rgba(45,125,210,0.22), rgba(54,197,208,0.12));
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 40px rgba(45,125,210,0.25) inset;
+}
+.espera-face img { width: 64%; height: auto; opacity: 0.95; }
+.espera-face.f1 { transform: rotateY(0deg) translateZ(75px); }
+.espera-face.f2 { transform: rotateY(90deg) translateZ(75px); }
+.espera-face.f3 { transform: rotateY(180deg) translateZ(75px); }
+.espera-face.f4 { transform: rotateY(270deg) translateZ(75px); }
+.espera-face.f5 { transform: rotateX(90deg) translateZ(75px); }
+.espera-face.f6 { transform: rotateX(-90deg) translateZ(75px); }
+
+@keyframes girarCubo {
+  from { transform: rotateX(-18deg) rotateY(0deg); }
+  to { transform: rotateX(-18deg) rotateY(360deg); }
+}
+@keyframes flutuar {
+  0%,100% { margin-top: 0; }
+  50% { margin-top: -18px; }
+}
+@keyframes pulsoSuave {
+  0%,100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.espera-pulse { animation: pulsoSuave 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .espera-cubo, .espera-pulse { animation: none !important; }
+}
+
+* { box-sizing: border-box; }
+
+button {
+  font-family: inherit;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* ====================================================================
+   Identidade visual nova (out/2026).
+   Escopo: apenas telas com a classe .ident-nova (Login e Landing).
+   Nada aqui afeta o restante do app.
+   ==================================================================== */
+
+/* Fonte Inter (Google Fonts, variavel 100-900), servida local */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.ident-nova {
+  position: relative;
+  overflow: hidden;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+html.dark .ident-nova {
+  color: #eeeeee;
+}
+html:not(.dark) .ident-nova {
+  color: #1a1a1a;
+}
+
+/* Identidade nova: o texto principal no dark vira branco (era indigo).
+   O indigo fica reservado para acentos: botoes, estados ativos, links. */
+html.dark .text-brand-primary {
+  color: #ececec !important;
+}
+html.dark .dark\:text-indigo-400 {
+  color: #ececec !important;
+}
+
+/* Fundo global da identidade nova: o app inteiro e escuro e as superficies
+   ficam transparentes para a onda de pontos (canvas fixo no App) aparecer em
+   TODAS as telas; so cartoes e paineis continuam solidos por cima. */
+html.dark,
+html.dark body,
+html.dark #root {
+  background: transparent !important;
+}
+html:not(.dark),
+html:not(.dark) body,
+html:not(.dark) #root {
+  background: transparent !important;
+}
+
+.ident-nova h1,
+.ident-nova h2,
+.ident-nova h3 {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Barra de gradiente animada (topo), igual a do site */
+.ident-flowbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 40;
+  pointer-events: none;
+  background: linear-gradient(100deg, #0426a1 0%, #225dff 28%, #56d9ff 50%, #225dff 72%, #0426a1 100%);
+  background-size: 240% 100%;
+  animation: brand-flow 9s ease-in-out infinite alternate;
+}
+@keyframes brand-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ident-flowbar {
+    animation: none;
+  }
+}
+
+/* Botoes da identidade (12px, 500, uppercase, raio 4px) */
+.ident-btn {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  padding: 13px 22px;
+  transition: filter 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.ident-btn-azul {
+  background: linear-gradient(100deg, #0426a1 25%, #549dc3 100%);
+  color: #eeeeee;
+}
+.ident-btn-azul:hover { filter: brightness(1.15); }
+.ident-btn-claro {
+  background: #eeeeee;
+  color: #020202;
+}
+.ident-btn-claro:hover { filter: brightness(0.92); }
+.ident-btn-contorno {
+  border: 1px solid rgba(238, 238, 238, 0.55);
+  color: #eeeeee;
+  background: transparent;
+}
+.ident-btn-contorno:hover { border-color: #eeeeee; }
+
+/* Inputs da identidade (precisam vencer o !important do tema escuro global) */
+html.dark .ident-nova input,
+html.dark .ident-nova select,
+html.dark .ident-nova textarea {
+  background-color: #101010 !important;
+  color: #eeeeee !important;
+  border: 1px solid rgba(238, 238, 238, 0.16) !important;
+  border-radius: 4px !important;
+  font-family: "Inter", system-ui, sans-serif !important;
+}
+html.dark .ident-nova input::placeholder {
+  color: rgba(238, 238, 238, 0.32) !important;
+}
+html.dark .ident-nova input:focus,
+html.dark .ident-nova select:focus,
+html.dark .ident-nova textarea:focus {
+  outline: none !important;
+  border-color: #549dc3 !important;
+  box-shadow: 0 0 0 3px rgba(84, 157, 195, 0.18) !important;
+}
+html.dark .ident-nova input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #101010 inset !important;
+  -webkit-text-fill-color: #eeeeee !important;
+}
+
+/* Variante clara dos inputs da identidade */
+html:not(.dark) .ident-nova input,
+html:not(.dark) .ident-nova select,
+html:not(.dark) .ident-nova textarea {
+  background-color: #ffffff !important;
+  color: #14161a !important;
+  border: 1px solid rgba(15, 23, 42, 0.18) !important;
+  border-radius: 4px !important;
+  font-family: "Inter", system-ui, sans-serif !important;
+}
+html:not(.dark) .ident-nova input::placeholder {
+  color: rgba(20, 22, 26, 0.38) !important;
+}
+html:not(.dark) .ident-nova input:focus,
+html:not(.dark) .ident-nova select:focus,
+html:not(.dark) .ident-nova textarea:focus {
+  outline: none !important;
+  border-color: #3f6fb5 !important;
+  box-shadow: 0 0 0 3px rgba(63, 111, 181, 0.15) !important;
+}
+html:not(.dark) .ident-nova input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #14161a !important;
+}
+
+/* Cartoes da landing no estilo do site novo */
+.ident-card {
+  border-radius: 6px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+html.dark .ident-card {
+  background: #0a0a0a;
+  border: 1px solid rgba(238, 238, 238, 0.14);
+}
+html.dark .ident-card:hover {
+  border-color: rgba(238, 238, 238, 0.3);
+  box-shadow: 0 24px 60px -28px rgba(4, 38, 161, 0.65);
+}
+html:not(.dark) .ident-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 24px 55px -36px rgba(15, 23, 42, 0.35);
+}
+html:not(.dark) .ident-card:hover {
+  border-color: rgba(15, 23, 42, 0.24);
+  box-shadow: 0 26px 60px -30px rgba(4, 38, 161, 0.38);
+}
+
+/* Rotulo pequeno com ponto azul (padrao do site) */
+.ident-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+html.dark .ident-kicker {
+  color: #b7b7b7;
+}
+html:not(.dark) .ident-kicker {
+  color: #5b6472;
+}
+.ident-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #225dff;
+  flex: none;
+}
+
+/* Sidebar transparente: a onda do fundo atravessa por tras dela em todas as
+   telas (mesmo fundo do site, emenda invisivel), nos dois temas. */
+aside {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Tabelas das telas (Monitor, Churn): cabeçalho fixo, zebra e hover suaves. */
+.tabela-brand thead th {
+  position: sticky;
+  top: 0;
+  background: var(--brand-bg);
+  z-index: 1;
+}
+.tabela-brand tbody tr:nth-child(even) {
+  background: rgba(4, 38, 161, 0.03);
+}
+.dark .tabela-brand tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.025);
+}
+.tabela-brand tbody tr:hover {
+  background: rgba(4, 38, 161, 0.07);
+}
+.dark .tabela-brand tbody tr:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------------------------------------------------------------------------
+   Notas: markdown renderizado (react-markdown). Escopado em .prose-note para
+   nao vazar no resto do app. Usa os tokens do tema, entao funciona nos dois.
+--------------------------------------------------------------------------- */
+.prose-note { color: var(--brand-text); line-height: 1.65; }
+.prose-note h1, .prose-note h2, .prose-note h3, .prose-note h4 {
+  color: var(--brand-text); font-weight: 700; line-height: 1.25;
+  margin: 1.4em 0 .5em; letter-spacing: -0.01em;
+}
+.prose-note h1 { font-size: 1.6em; }
+.prose-note h2 { font-size: 1.3em; border-bottom: 1px solid var(--brand-border); padding-bottom: .25em; }
+.prose-note h3 { font-size: 1.1em; }
+.prose-note h4 { font-size: 1em; color: var(--brand-muted); }
+.prose-note p { margin: .7em 0; }
+.prose-note ul, .prose-note ol { margin: .7em 0 .7em 1.4em; padding: 0; }
+.prose-note ul { list-style: disc; }
+.prose-note ol { list-style: decimal; }
+.prose-note li { margin: .25em 0; }
+.prose-note li > input[type="checkbox"] { margin-right: .4em; }
+.prose-note a { color: var(--brand-secondary); text-decoration: underline; text-underline-offset: 2px; }
+.prose-note strong { font-weight: 700; color: var(--brand-text); }
+.prose-note em { font-style: italic; }
+.prose-note code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em;
+  background: var(--brand-bg); border: 1px solid var(--brand-border);
+  border-radius: 4px; padding: .1em .35em;
+}
+.prose-note pre {
+  background: var(--brand-bg); border: 1px solid var(--brand-border);
+  border-radius: 8px; padding: .9em 1em; overflow-x: auto; margin: .9em 0;
+}
+.prose-note pre code { background: none; border: 0; padding: 0; font-size: .85em; }
+.prose-note blockquote {
+  margin: .9em 0; padding: .3em 1em; border-left: 3px solid var(--brand-primary);
+  background: var(--brand-bg); color: var(--brand-muted);
+}
+.prose-note blockquote p { margin: .3em 0; }
+.prose-note table { border-collapse: collapse; width: 100%; margin: .9em 0; font-size: .92em; }
+.prose-note th, .prose-note td { border: 1px solid var(--brand-border); padding: .4em .6em; text-align: left; }
+.prose-note th { background: var(--brand-bg); font-weight: 700; }
+.prose-note hr { border: 0; border-top: 1px solid var(--brand-border); margin: 1.4em 0; }
+.prose-note img { max-width: 100%; border-radius: 8px; }
+.prose-note > :first-child { margin-top: 0; }
+.prose-note > :last-child { margin-bottom: 0; }
